@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical Billing Modifier Reference — Complete Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f4f8;
+    --surface: #ffffff;
+    --surface2: #e8eef6;
+    --border: rgba(15,23,42,0.1);
+    --border-hover: rgba(37,99,235,0.35);
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-dim: #94a3b8;
+    --accent: #2563eb;
+    --accent2: #7c3aed;
+    --accent3: #059669;
+    --gold: #d97706;
+    --danger: #dc2626;
+
+    --cat-unbundling: #dbeafe;
+    --cat-unbundling-text: #1d4ed8;
+    --cat-surgical: #dcfce7;
+    --cat-surgical-text: #15803d;
+    --cat-em: #fef3c7;
+    --cat-em-text: #b45309;
+    --cat-anesthesia: #ede9fe;
+    --cat-anesthesia-text: #6d28d9;
+    --cat-lab: #e0f2fe;
+    --cat-lab-text: #0369a1;
+    --cat-supply: #fce7f3;
+    --cat-supply-text: #9d174d;
+    --cat-location: #d1fae5;
+    --cat-location-text: #065f46;
+    --cat-provider: #ffedd5;
+    --cat-provider-text: #9a3412;
+    --cat-therapy: #d1fae5;
+    --cat-therapy-text: #065f46;
+    --cat-other: #f1f5f9;
+    --cat-other-text: #475569;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ─────────────── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── HEADER ─────────────────────── */
+  header {
+    position: relative;
+    padding: 60px 40px 50px;
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 50%, #2563eb 100%);
+    border-bottom: 1px solid rgba(37,99,235,0.2);
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; right: -60px;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .header-inner {
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 100px;
+    padding: 5px 14px 5px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    width: fit-content;
+  }
+  .header-badge .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #93c5fd;
+    box-shadow: 0 0 8px #93c5fd;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.15;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+  }
+  h1 span { color: #93c5fd; font-style: italic; }
+
+  .header-meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .meta-chip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    font-weight: 500;
+  }
+  .meta-chip strong { color: #ffffff; font-weight: 700; }
+  .meta-chip .icon { font-size: 15px; }
+
+  /* ── QUICK RULES BANNER ────────── */
+  .rules-bar {
+    background: linear-gradient(90deg, #eff6ff, #f5f3ff);
+    border-bottom: 1px solid #dbeafe;
+    padding: 0;
+    overflow: hidden;
+  }
+  .rules-toggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 40px;
+    cursor: pointer;
+    user-select: none;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .rules-toggle:hover { background: rgba(37,99,235,0.04); }
+  .rules-toggle-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1d4ed8;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .rules-toggle-hint { font-size: 12px; color: #64748b; margin-left: auto; }
+  .rules-toggle-arrow {
+    font-size: 12px;
+    color: #94a3b8;
+    transition: transform 0.3s;
+  }
+  .rules-toggle-arrow.open { transform: rotate(180deg); }
+
+  .rules-content {
+    display: none;
+    padding: 0 40px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .rules-content.open { display: block; }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 10px;
+    padding-top: 4px;
+  }
+  .rule-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .rule-item:hover { border-color: #93c5fd; background: #eff6ff; }
+  .rule-arrow { color: #2563eb; font-weight: 800; font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+  .rule-text { color: #475569; }
+  .rule-text strong { color: #0f172a; }
+  .rule-code {
+    font-family: 'DM Mono', monospace;
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  /* ── MAIN LAYOUT ─────────────────── */
+  main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 32px 40px 60px;
+  }
+
+  /* ── SEARCH + FILTER BAR ─────────── */
+  .search-bar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(to bottom, #f0f4f8 80%, transparent);
+    padding: 16px 0 12px;
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 260px;
+  }
+  .search-icon {
+    position: absolute;
+    left: 14px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: #94a3b8;
+    pointer-events: none;
+  }
+  .search-input {
+    width: 100%;
+    padding: 12px 14px 12px 40px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    font-size: 13.5px;
+    color: #0f172a;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .search-input::placeholder { color: #94a3b8; }
+  .search-input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+  }
+
+  .filter-select {
+    padding: 12px 16px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    font-size: 13px;
+    color: #0f172a;
+    font-family: inherit;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    min-width: 200px;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+  }
+  .filter-select:focus { border-color: #2563eb; }
+  .filter-select option { background: #ffffff; color: #0f172a; }
+
+  .result-count {
+    font-size: 12px;
+    color: #94a3b8;
+    white-space: nowrap;
+    padding: 4px 0;
+    font-weight: 500;
+  }
+  .result-count strong { color: #2563eb; }
+
+  /* ── VIEW TOGGLE ─────────────────── */
+  .view-toggle {
+    display: flex;
+    gap: 4px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 4px;
+  }
+  .vt-btn {
+    padding: 7px 12px;
+    border-radius: 7px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .vt-btn.active {
+    background: #eff6ff;
+    color: #2563eb;
+    box-shadow: 0 1px 4px rgba(37,99,235,0.12);
+  }
+
+  /* ── TABLE VIEW ──────────────────── */
+  .table-container {
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(15,23,42,0.08);
+  }
+
+  .mod-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .mod-table thead tr {
+    background: linear-gradient(90deg, #1e3a8a, #2563eb);
+  }
+  .mod-table th {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: none;
+    white-space: nowrap;
+  }
+  .mod-table th:first-child { width: 100px; }
+  .mod-table th:nth-child(2) { width: 200px; }
+  .mod-table th:nth-child(3) { width: 240px; }
+
+  .mod-table tbody tr {
+    border-bottom: 1px solid #f1f5f9;
+    transition: background 0.15s;
+  }
+  .mod-table tbody tr:last-child { border-bottom: none; }
+  .mod-table tbody tr:hover { background: #eff6ff; }
+  .mod-table tbody tr:nth-child(even) { background: #f8fafc; }
+  .mod-table tbody tr:nth-child(even):hover { background: #eff6ff; }
+
+  .mod-table td {
+    padding: 12px 16px;
+    vertical-align: top;
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+
+  .mod-code-badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 8px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .td-desc     { color: #0f172a; font-weight: 600; font-size: 12.5px; }
+  .td-when     { color: #334155; }
+  .td-scenario { color: #64748b; font-style: italic; }
+
+  /* ── CARD VIEW ─────────────────────── */
+  .cards-grid {
+    display: none;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 14px;
+  }
+  .cards-grid.active { display: grid; }
+  .table-container.card-active { display: none; }
+
+  .mod-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 18px 20px;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+  .mod-card:hover {
+    border-color: #93c5fd;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(37,99,235,0.1);
+  }
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .card-desc { font-weight: 700; font-size: 13.5px; color: #0f172a; line-height: 1.4; }
+  .card-section { margin-bottom: 10px; }
+  .card-section:last-child { margin-bottom: 0; }
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    margin-bottom: 4px;
+  }
+  .section-text { font-size: 12.5px; color: #334155; line-height: 1.6; }
+  .section-text.scenario { color: #64748b; font-style: italic; }
+
+  /* ── EMPTY STATE ─────────────────── */
+  .empty-state {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    padding: 80px 40px;
+    text-align: center;
+    gap: 12px;
+    background: #ffffff;
+  }
+  .empty-state.visible { display: flex; }
+  .empty-icon { font-size: 48px; opacity: 0.4; }
+  .empty-title { font-size: 18px; font-weight: 700; color: #64748b; }
+  .empty-sub { font-size: 14px; color: #94a3b8; }
+
+  /* ── FOOTER ─────────────────────── */
+  footer {
+    border-top: 1px solid #e2e8f0;
+    padding: 28px 40px;
+    text-align: center;
+    font-size: 12px;
+    color: #94a3b8;
+    background: #ffffff;
+  }
+  footer strong { color: #475569; }
+
+  /* ── CAT COLORS MAP ──────────────── */
+  .cat-unbundling  { background: var(--cat-unbundling); color: var(--cat-unbundling-text); }
+  .cat-surgical    { background: var(--cat-surgical); color: var(--cat-surgical-text); }
+  .cat-em          { background: var(--cat-em); color: var(--cat-em-text); }
+  .cat-anesthesia  { background: var(--cat-anesthesia); color: var(--cat-anesthesia-text); }
+  .cat-lab         { background: var(--cat-lab); color: var(--cat-lab-text); }
+  .cat-supply      { background: var(--cat-supply); color: var(--cat-supply-text); }
+  .cat-location    { background: var(--cat-location); color: var(--cat-location-text); }
+  .cat-provider    { background: var(--cat-provider); color: var(--cat-provider-text); }
+  .cat-therapy     { background: var(--cat-therapy); color: var(--cat-therapy-text); }
+  .cat-other       { background: var(--cat-other); color: var(--cat-other-text); }
+
+  .cat-label-sm {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 100px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ── KEYBOARD SHORTCUT HINT ─────── */
+  .kbd {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 2px 6px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    color: #64748b;
+  }
+
+  /* ── RESPONSIVE ─────────────────── */
+  @media (max-width: 768px) {
+    header { padding: 36px 20px 30px; }
+    main { padding: 20px 16px 40px; }
+    .rules-toggle, .rules-content { padding-left: 20px; padding-right: 20px; }
+    .search-bar { gap: 10px; padding-top: 12px; }
+    .filter-select { min-width: 160px; }
+    .mod-table th:nth-child(3), .mod-table td:nth-child(3) { display: none; }
+    footer { padding: 24px 20px; }
+  }
+
+  /* Scroll fade in */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .mod-card { animation: fadeUp 0.3s ease both; }
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="header-inner">
+    <span class="header-badge"><span class="dot"></span>Medical Billing Reference</span>
+    <h1>Modifier <span>Knowledge Base</span><br>Complete Reference Guide</h1>
+    <div class="header-meta">
+      <div class="meta-chip"><span class="icon">📋</span><strong id="total-count">—</strong> Modifiers Documented</div>
+      <div class="meta-chip"><span class="icon">🏷️</span><strong>10</strong> Categories</div>
+      <div class="meta-chip"><span class="icon">⚡</span>Instant Search &amp; Filter</div>
+      <div class="meta-chip"><span class="icon">🤖</span>Human &amp; Bot Friendly</div>
+    </div>
+  </div>
+</header>
+
+<!-- ══ QUICK RULES ══ -->
+<div class="rules-bar">
+  <div class="rules-toggle" onclick="toggleRules()" role="button" aria-expanded="false" id="rules-toggle-btn">
+    <span style="font-size:16px">⚡</span>
+    <span class="rules-toggle-label">Quick Decision Rules</span>
+    <span class="rules-toggle-hint">Click to expand cheat sheet</span>
+    <span class="rules-toggle-arrow" id="rules-arrow">▼</span>
+  </div>
+  <div class="rules-content" id="rules-content">
+    <div class="rules-grid">
+      <div class="rule-item"><span class="rule-arrow">→</span><span class="rule-text"><strong>Same-day E/M + Procedure?</strong> Add <span class="rule-code">25</span> to the E/M code.</span></div>
+      <div class="rule-item"><span class="rule-arrow">→</span><span class="rule-text"><strong>Two procedures bundling?</strong> Try <span class="rule-code">XE</span> / <span class="rule-code">XS</span> / <span class="rule-code">XP</span> / <span class="rule-code">XU</span> first, then <span class="rule-code">59</span> only if none fit.</span></div>
+      <div class="rule-item"><span class="rule-arrow">→</span><span class="rule-text"><strong>Procedure in post-op global period?</strong> Use <span class="rule-code">78</span> (related) or <span class="rule-code">79</span> (unrelated).</span></div>
+      <div class="rule-item"><span class="rule-arrow">→</span><span class="rule-text"><strong>E/M led to surgery decision?</strong> Use <span class="rule-code">57</span> on the E/M code.</span></div>
+      <div class="rule-item"><span class="rule-arrow">→</span><span class="rule-text"><strong>Same procedure repeated same day?</strong> <span class="rule-code">76</span> (same doctor) or <span class="rule-code">77</span> (different doctor).</span></div>
+      <div class="rule-item"><span class="rule-arrow">→</span><span class="rule-text"><strong>Bilateral procedures?</strong> Use <span class="rule-code">50</span> on one line, or <span class="rule-code">LT</span> / <span class="rule-code">RT</span> on separate lines.</span></div>
+      <div class="rule-item"><span class="rule-arrow">→</span><span class="rule-text"><strong>NCCI edit indicator = "0"?</strong> No modifier can override. Remove the bundled code.</span></div>
+      <div class="rule-item"><span class="rule-arrow">→</span><span class="rule-text"><strong>Drug wasted from single-use vial?</strong> Use <span class="rule-code">JW</span>; if none wasted, use <span class="rule-code">JZ</span>.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MAIN ══ -->
+<main>
+
+  <!-- Search Bar -->
+  <div class="search-bar">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="search-input" id="search-input"
+        placeholder="Search by modifier code, description, or scenario… (e.g. '25', 'bilateral', 'post-op')"
+        oninput="filterMods()" />
+    </div>
+    <select class="filter-select" id="cat-filter" onchange="filterMods()">
+      <option value="all">All Categories</option>
+      <option value="unbundling">Unbundling / Distinct Service</option>
+      <option value="surgical">Surgical / Procedure</option>
+      <option value="em">E&M / Evaluation &amp; Management</option>
+      <option value="anesthesia">Anesthesia</option>
+      <option value="lab">Lab / Diagnostic / Radiology</option>
+      <option value="supply">Supply / Drug / DME</option>
+      <option value="location">Location / Anatomy / Site</option>
+      <option value="provider">Provider Type / Supervision</option>
+      <option value="therapy">Therapy / Rehab</option>
+      <option value="other">Other / Compliance / Payer</option>
+    </select>
+    <div class="view-toggle">
+      <button class="vt-btn active" id="btn-table" onclick="setView('table')">☰ Table</button>
+      <button class="vt-btn" id="btn-cards" onclick="setView('cards')">⊞ Cards</button>
+    </div>
+    <span class="result-count" id="result-count"></span>
+  </div>
+
+  <!-- Table View -->
+  <div class="table-container" id="table-view">
+    <table class="mod-table">
+      <thead>
+        <tr>
+          <th>Modifier</th>
+          <th>What It Is</th>
+          <th>When to Use</th>
+          <th>Scenario Example</th>
+        </tr>
+      </thead>
+      <tbody id="table-tbody"></tbody>
+    </table>
+    <div class="empty-state" id="table-empty">
+      <div class="empty-icon">🔎</div>
+      <div class="empty-title">No modifiers found</div>
+      <div class="empty-sub">Try a different search term or category</div>
+    </div>
+  </div>
+
+  <!-- Card View -->
+  <div class="cards-grid" id="cards-view"></div>
+  <div class="empty-state" id="cards-empty">
+    <div class="empty-icon">🔎</div>
+    <div class="empty-title">No modifiers found</div>
+    <div class="empty-sub">Try a different search term or category</div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>Medical Billing Modifier Reference</strong> — Complete guide for billing professionals and automated systems ·
+  <span class="kbd">Ctrl+F</span> or use the search bar above
+</footer>
+
+<script>
+/* ══════════════════════════════════════════
+   MODIFIER DATA
+══════════════════════════════════════════ */
+const MODS = [
+  // UNBUNDLING
+  {code:'59',  cat:'unbundling', desc:'Distinct Procedural Service', when:'Two procedures on same day would normally bundle, but were genuinely separate and distinct.', scenario:'Doctor removes a skin lesion AND does a separate wound repair on a different body area the same day. Add 59 to the secondary procedure.'},
+  {code:'XE',  cat:'unbundling', desc:'Separate Encounter (subset of 59)', when:'Same service type happened twice in one day — at two different visits or encounters.', scenario:'Patient comes in the morning for one issue, returns in the afternoon for a completely different problem. Use XE on the second visit\'s code.'},
+  {code:'XS',  cat:'unbundling', desc:'Separate Structure (subset of 59)', when:'Same procedure done on two different body parts or anatomical structures on the same day.', scenario:'Doctor removes a cyst from the left arm AND a lesion from the right leg same day. Use XS to show separate anatomical structures.'},
+  {code:'XP',  cat:'unbundling', desc:'Separate Practitioner (subset of 59)', when:'The same procedure was performed by two DIFFERENT providers on the same day.', scenario:'Dr. Smith performs a procedure in the morning, then Dr. Jones performs the same type in the afternoon. Use XP to show a different practitioner.'},
+  {code:'XU',  cat:'unbundling', desc:'Unusual Non-Overlapping Service (subset of 59)', when:'A service was performed that does not overlap at all with the main procedure. Use when XE, XS, and XP do not accurately describe why it\'s separate.', scenario:'A procedure that normally would never occur with the primary procedure, but did because of the patient\'s unique situation.'},
+
+  // E&M
+  {code:'25',  cat:'em', desc:'Significant, Separately Identifiable E/M Service', when:'A doctor provides a real evaluation/management visit AND performs a procedure on the SAME day.', scenario:'Patient comes in with knee pain. Doctor examines the patient (E/M), then injects the knee (procedure) the same visit. Put 25 on the E/M code.'},
+  {code:'24',  cat:'em', desc:'Unrelated E/M During Post-Op Period', when:'Patient is still in the global period after surgery but comes in for a COMPLETELY UNRELATED problem.', scenario:'Patient had knee surgery 2 weeks ago (in 90-day global). They come in with ear pain. Add Modifier 24 to the E/M so the payer doesn\'t deny it.'},
+  {code:'27',  cat:'em', desc:'Multiple Outpatient E/M Same Day (Facility)', when:'Hospital/facility billing where the same patient had multiple E/M services in one day at an outpatient setting.', scenario:'Patient visits the outpatient clinic twice in one day for two separate issues. Facility uses 27 to prevent the second E/M from bundling.'},
+  {code:'57',  cat:'em', desc:'Decision for Surgery Made at This Visit', when:'The E/M visit on the day before or day of surgery was the appointment where the DECISION TO OPERATE was made.', scenario:'Patient sees surgeon; surgeon decides that day to schedule major surgery. Add 57 to the E/M. Without it, payer may treat the E/M as part of the surgical global package.'},
+
+  // SURGICAL
+  {code:'22',  cat:'surgical', desc:'Increased Procedural Services', when:'The procedure took significantly more work, time, or effort than normally expected.', scenario:'A routine hernia repair turns into a 3-hour surgery due to severe scar tissue. Attach 22 and write a detailed note explaining the extra complexity.'},
+  {code:'23',  cat:'surgical', desc:'Unusual Anesthesia', when:'General anesthesia was required for a procedure that normally only needs local anesthesia.', scenario:'A patient with severe anxiety requires full general anesthesia for a simple tooth extraction that typically uses local numbing.'},
+  {code:'32',  cat:'surgical', desc:'Mandated Services', when:'The service was REQUIRED by a payer, court, employer, or government — not just recommended.', scenario:'An employer requires a drug test as a condition of employment, or a court orders a psychiatric evaluation.'},
+  {code:'33',  cat:'surgical', desc:'Preventive Service', when:'The service is preventive in nature (screening, vaccine, wellness) and different bundling rules apply.', scenario:'A colonoscopy ordered as a preventive screening (not because patient has symptoms). Distinguishes from diagnostic, affecting copay rules.'},
+  {code:'47',  cat:'anesthesia', desc:'Anesthesia by the Operating Surgeon', when:'The surgeon who performed the procedure ALSO administered the regional or general anesthesia themselves.', scenario:'An orthopedic surgeon performs a nerve block (regional anesthesia) and then does the procedure. Add 47 to the anesthesia code.'},
+  {code:'50',  cat:'location', desc:'Bilateral Procedure', when:'The exact same procedure was done on BOTH SIDES of the body in the same session.', scenario:'Carpal tunnel release done on both wrists in the same surgery. Bill the code once with 50 — do NOT bill two separate lines.'},
+  {code:'51',  cat:'surgical', desc:'Multiple Procedures Same Session', when:'Multiple separate procedures were done in the same session; the second procedure payment gets reduced.', scenario:'Surgeon does a knee arthroscopy AND a meniscus repair in the same OR visit. Add 51 to secondary procedures to trigger the multiple-procedure reduction rate.'},
+  {code:'52',  cat:'surgical', desc:'Reduced Services', when:'A procedure was partially performed — intentionally reduced or not fully completed at physician\'s discretion.', scenario:'Doctor begins a colonoscopy but only reaches part of the colon due to patient intolerance. Use 52 with a note to bill for the partial service.'},
+  {code:'53',  cat:'surgical', desc:'Discontinued Procedure', when:'A procedure was STARTED but had to be STOPPED due to an emergency or unexpected patient risk.', scenario:'Patient goes under anesthesia for surgery but develops a dangerous heart rhythm. The surgeon stops before the main procedure.'},
+  {code:'54',  cat:'surgical', desc:'Surgical Care Only (No Pre/Post-Op)', when:'The surgeon performed ONLY the surgery itself — another provider handles pre-op and post-op care.', scenario:'A specialist surgeon from out of town performs the operation; the local physician handles all pre-op and post-op follow-up.'},
+  {code:'55',  cat:'surgical', desc:'Post-Op Management Only', when:'A provider is handling ONLY the post-operative follow-up care, not the surgery itself.', scenario:'A primary care physician sees the patient for all post-surgical follow-ups after a surgery performed by a specialist.'},
+  {code:'56',  cat:'surgical', desc:'Pre-Op Management Only', when:'A provider handled ONLY the pre-operative work-up, not the surgery or post-op care.', scenario:'An internist does all the medical clearance and pre-surgical testing, but doesn\'t perform surgery or follow up post-op.'},
+  {code:'58',  cat:'surgical', desc:'Staged / Related Procedure by Same Surgeon', when:'A follow-up surgery was PLANNED in advance as part of a staged treatment plan, or was more extensive than expected.', scenario:'Surgeon removes part of a tumor, then 3 weeks later (still in global period) removes the rest as planned.'},
+  {code:'62',  cat:'surgical', desc:'Two Surgeons Co-Operating Same Procedure', when:'Two surgeons of DIFFERENT specialties each performed distinct portions of the same complex surgery at the same time.', scenario:'A neurosurgeon and an orthopedic surgeon jointly perform a spinal fusion — each doing a portion simultaneously. Both bill with 62.'},
+  {code:'63',  cat:'surgical', desc:'Procedure on Infant Under 4 kg', when:'Surgery or procedure was performed on a neonate or infant weighing less than 4 kilograms.', scenario:'A premature newborn weighing 2.5 kg requires a procedure that is the same code as for adults.'},
+  {code:'66',  cat:'surgical', desc:'Surgical Team Required', when:'The procedure was so complex it required a TEAM of surgeons performing simultaneously.', scenario:'A multi-organ transplant requires 3 surgeons operating at the same time on different aspects.'},
+  {code:'73',  cat:'surgical', desc:'Procedure Discontinued Before Anesthesia (Facility)', when:'An outpatient/ASC procedure was cancelled or stopped BEFORE anesthesia was given.', scenario:'Patient arrives for outpatient knee surgery, but while prepping develops a fever. The procedure is cancelled before anesthesia starts.'},
+  {code:'74',  cat:'surgical', desc:'Procedure Discontinued After Anesthesia (Facility)', when:'An outpatient/ASC procedure was stopped AFTER anesthesia was already administered.', scenario:'Patient is put under general anesthesia for a procedure, but the surgeon discovers an unexpected complication and stops.'},
+  {code:'76',  cat:'surgical', desc:'Repeat Procedure by SAME Doctor Same Day', when:'The exact same procedure was done AGAIN the same day by the SAME physician (truly repeated, not a mistake).', scenario:'A doctor performs a chest X-ray in the morning, then needs another one in the afternoon because the patient\'s condition changed.'},
+  {code:'77',  cat:'surgical', desc:'Repeat Procedure by DIFFERENT Doctor Same Day', when:'The same procedure was repeated the same day, but by a DIFFERENT physician.', scenario:'Dr. A takes an X-ray in the morning, then Dr. B (covering for the afternoon) takes another X-ray later that day.'},
+  {code:'78',  cat:'surgical', desc:'Unplanned Return to OR — Related Complication', when:'Patient had to go back to the operating room unexpectedly for a RELATED complication during the post-op period.', scenario:'Patient had gallbladder surgery; 5 days later develops internal bleeding from the surgical site. Emergency return to OR.'},
+  {code:'79',  cat:'surgical', desc:'Unrelated Procedure During Post-Op Period', when:'A NEW, UNRELATED procedure was needed during the post-op period of a prior surgery.', scenario:'Patient is in the 90-day global period after knee surgery and breaks their arm. Surgeon sets the broken arm.'},
+  {code:'80',  cat:'surgical', desc:'Assistant Surgeon (Physician)', when:'A second physician assisted the primary surgeon during the operation.', scenario:'A cardiac surgeon performs a complex heart procedure and a second physician assists throughout.'},
+  {code:'81',  cat:'surgical', desc:'Minimum Assistant Surgeon', when:'A physician briefly assisted during only a small portion of the surgery (not scrubbed in the whole time).', scenario:'A surgeon needs brief assistance for a few minutes to close a blood vessel. A second surgeon assists minimally.'},
+  {code:'82',  cat:'surgical', desc:'Assistant Surgeon (No Qualified Resident Available)', when:'A physician assistant surgeon was used because a qualified surgical resident was NOT available at the facility.', scenario:'At a teaching hospital, no resident is available. A non-resident physician must assist instead.'},
+  {code:'AS',  cat:'surgical', desc:'PA, NP, or CNS Assisting at Surgery', when:'A Physician Assistant, Nurse Practitioner, or Clinical Nurse Specialist (not a physician) assisted at surgery.', scenario:'A PA assists the surgeon during a knee replacement. The PA bills the surgical assist code with AS.'},
+
+  // ANESTHESIA
+  {code:'AA',  cat:'anesthesia', desc:'Anesthesia by Anesthesiologist Personally', when:'The anesthesiologist PERSONALLY provided all anesthesia care without a CRNA or resident.', scenario:'An anesthesiologist personally monitors the patient\'s anesthesia throughout the entire surgery without any assistance.'},
+  {code:'AD',  cat:'anesthesia', desc:'Medical Supervision of More Than 4 Concurrent Procedures', when:'An anesthesiologist was medically supervising more than 4 anesthesia cases simultaneously.', scenario:'An anesthesiologist is overseeing 5 or more ORs at the same time. Each case billed with AD at a reduced rate.'},
+  {code:'QK',  cat:'anesthesia', desc:'Medical Direction of 2–4 Concurrent CRNA Cases', when:'An anesthesiologist is medically DIRECTING between 2 and 4 simultaneous CRNA cases.', scenario:'Dr. Smith is overseeing 3 CRNAs each running their own OR cases. Dr. Smith uses QK; each CRNA uses QX.'},
+  {code:'QX',  cat:'anesthesia', desc:'CRNA Under Medical Direction by a Physician', when:'A CRNA is providing anesthesia BUT is being medically directed by an anesthesiologist.', scenario:'A CRNA runs an anesthesia case while Dr. Jones (anesthesiologist) is medically directing. CRNA bills QX; Dr. Jones bills QK.'},
+  {code:'QY',  cat:'anesthesia', desc:'Anesthesiologist Directing ONE CRNA', when:'An anesthesiologist is medically directing exactly ONE CRNA (not multiple).', scenario:'Dr. Smith directs only one CRNA for a single case. Dr. Smith uses QY; the CRNA still uses QX.'},
+  {code:'QZ',  cat:'anesthesia', desc:'CRNA Without Any Medical Direction', when:'A CRNA is working completely INDEPENDENTLY — no physician is directing or supervising.', scenario:'In a rural facility with no anesthesiologist present, a CRNA independently manages a patient\'s anesthesia.'},
+  {code:'QS',  cat:'anesthesia', desc:'Monitored Anesthesia Care (MAC)', when:'The patient received monitoring and sedation (not full general anesthesia) — anesthesiologist is present.', scenario:'A patient undergoes a colonoscopy with IV sedation monitored by an anesthesiologist, not under full general anesthesia.'},
+
+  // LAB
+  {code:'26',  cat:'lab', desc:'Professional Component Only (Physician Interpretation)', when:'Billing ONLY for the physician\'s reading/interpretation of a test — not the equipment or staff.', scenario:'A radiologist reads and interprets an MRI scan but didn\'t own the MRI machine or employ the technician.'},
+  {code:'TC',  cat:'lab', desc:'Technical Component Only (Equipment & Staff)', when:'Billing ONLY for the equipment, facility, staff, and overhead — not the physician\'s interpretation.', scenario:'A hospital performs an EKG (owns the machine, employs the tech) but a cardiologist in private practice reads it.'},
+  {code:'91',  cat:'lab', desc:'Repeat Lab Test Same Day (Not for Confirmation)', when:'The SAME lab test was truly needed AGAIN the same day because the patient\'s condition changed.', scenario:'Blood sugar is checked in the morning, then again in the evening because the patient\'s condition deteriorated.'},
+  {code:'GG',  cat:'lab', desc:'Diagnostic Mammogram After Screening Same Day', when:'A diagnostic mammogram was performed on the same day as a screening mammogram because something suspicious was found.', scenario:'Patient gets annual screening mammogram. A suspicious area is noticed, so a diagnostic mammogram is immediately done the same day.'},
+  {code:'92',  cat:'lab', desc:'Alternative Laboratory Platform Testing', when:'Lab testing was performed using a kit or alternate testing platform rather than a standard laboratory instrument.', scenario:'A rapid HIV test is performed using a point-of-care kit in the doctor\'s office rather than sending blood to a lab.'},
+  {code:'90',  cat:'lab', desc:'Reference (Outside) Laboratory', when:'Lab work was sent OUT to a reference lab — the billing provider didn\'t do the testing themselves.', scenario:'A physician draws blood in their office and sends it to LabCorp for processing.'},
+  {code:'QW',  cat:'lab', desc:'CLIA-Waived Test', when:'The lab test being billed is categorized as CLIA-waived — simple tests that can be done in a doctor\'s office.', scenario:'A doctor\'s office performs a rapid strep test or urine dipstick. QW indicates the test is a waived test under CLIA regulations.'},
+
+  // SUPPLY
+  {code:'JW',  cat:'supply', desc:'Drug Amount Discarded from Single-Use Vial', when:'Some drug from a single-use vial was wasted/discarded because you can\'t save it for another patient.', scenario:'Drug comes in a 10 mL vial, patient needs 7 mL, and the remaining 3 mL must be thrown away. Bill 7 mL on one line and 3 mL discarded with JW.'},
+  {code:'JZ',  cat:'supply', desc:'Zero Drug Amount Discarded (No Waste)', when:'The ENTIRE single-use vial was used — nothing was wasted.', scenario:'Patient needs exactly the full contents of a 10 mL vial — zero waste. Add JZ to confirm the entire vial was administered.'},
+  {code:'FB',  cat:'supply', desc:'Item Provided to Provider at No Cost', when:'The item being billed was given FREE to the provider (manufacturer sample, grant-funded, etc.).', scenario:'A device manufacturer provides an implant at no cost as a trial. Modifier FB flags that the item had no cost to the provider.'},
+  {code:'FC',  cat:'supply', desc:'Partial Credit Received for Replaced Device', when:'A device was replaced and the provider received PARTIAL credit/refund from the manufacturer.', scenario:'A pacemaker fails and is replaced. The manufacturer gives the hospital 50% credit toward the new device.'},
+  {code:'JA',  cat:'supply', desc:'Drug Administered Intravenously (IV)', when:'Specifying that a drug was administered by intravenous infusion.', scenario:'Infliximab is administered by IV infusion in an outpatient infusion center. JA confirms the IV route.'},
+  {code:'JB',  cat:'supply', desc:'Drug Administered Subcutaneously (Sub-Q)', when:'Specifying that a drug was administered by subcutaneous injection.', scenario:'A patient receives a subcutaneous injection of adalimumab. JB confirms the subcutaneous route.'},
+  {code:'BP',  cat:'supply', desc:'Beneficiary Chose Purchase (DME)', when:'The DME beneficiary CHOSE to purchase the item rather than rent it.', scenario:'A patient on Medicare needs a wheelchair and decides to buy it outright instead of renting. BP documents the election to purchase.'},
+  {code:'BU',  cat:'supply', desc:'Beneficiary Did Not Choose Purchase or Rental (within 30 days)', when:'The beneficiary did not make a rent vs. buy decision within 30 days.', scenario:'A patient receives a DME item but hasn\'t decided whether to purchase or continue renting after the first month.'},
+  {code:'JC',  cat:'supply', desc:'Skin Substitute — High-Cost', when:'A skin substitute used in wound care is classified as a HIGH-COST product.', scenario:'A physician applies a bioengineered skin substitute (high-cost tier) for a complex wound.'},
+  {code:'JD',  cat:'supply', desc:'Skin Substitute — Low-Cost', when:'A skin substitute used in wound care is a LOW-COST product.', scenario:'A simpler, lower-cost skin substitute graft is used. JD identifies the low-cost tier.'},
+
+  // LOCATION
+  {code:'LT',  cat:'location', desc:'Left Side of Body', when:'The procedure was performed on the LEFT side of the body.', scenario:'Cataract surgery on the left eye. Add LT to specify left side. Use with RT on separate lines for bilateral procedures.'},
+  {code:'RT',  cat:'location', desc:'Right Side of Body', when:'The procedure was performed on the RIGHT side of the body.', scenario:'Cataract surgery on the right eye. Add RT. Pair with LT on another line for bilateral claims.'},
+  {code:'E1',  cat:'location', desc:'Upper Left Eyelid', when:'A procedure was performed specifically on the upper left eyelid.', scenario:'Eyelid tumor excision from the upper left eyelid. Use E1 to precisely document the exact eyelid (E1–E4 cover all four eyelids).'},
+  {code:'E2',  cat:'location', desc:'Lower Left Eyelid', when:'Procedure performed on the lower left eyelid.', scenario:'Ectropion repair on the lower left eyelid.'},
+  {code:'E3',  cat:'location', desc:'Upper Right Eyelid', when:'Procedure performed on the upper right eyelid.', scenario:'Chalazion removal from the upper right eyelid.'},
+  {code:'E4',  cat:'location', desc:'Lower Right Eyelid', when:'Procedure performed on the lower right eyelid.', scenario:'Eyelid laceration repair on the lower right eyelid.'},
+  {code:'FA',  cat:'location', desc:'Left Hand, Thumb', when:'Procedure done on the LEFT HAND THUMB specifically.', scenario:'Trigger thumb release surgery on the left thumb. FA documents exactly which digit was treated.'},
+  {code:'F1',  cat:'location', desc:'Left Hand, 2nd Digit (Index Finger)', when:'Procedure on the left index finger.', scenario:'Tendon repair on left index finger.'},
+  {code:'F2',  cat:'location', desc:'Left Hand, 3rd Digit (Middle Finger)', when:'Procedure on the left middle finger.', scenario:'Flexor tendon repair on left middle finger.'},
+  {code:'F3',  cat:'location', desc:'Left Hand, 4th Digit (Ring Finger)', when:'Procedure on the left ring finger.', scenario:'Nerve repair on left ring finger.'},
+  {code:'F4',  cat:'location', desc:'Left Hand, 5th Digit (Pinky)', when:'Procedure on the left pinky finger.', scenario:'Amputation revision of left small finger.'},
+  {code:'F5',  cat:'location', desc:'Right Hand, Thumb', when:'Procedure on the right thumb.', scenario:'Trigger thumb release on the right thumb. F5 distinguishes right thumb from left (FA).'},
+  {code:'F6',  cat:'location', desc:'Right Hand, 2nd Digit', when:'Procedure on the right index finger.', scenario:'Laceration repair on right index finger.'},
+  {code:'F7',  cat:'location', desc:'Right Hand, 3rd Digit', when:'Procedure on right middle finger.', scenario:'Tendon transfer surgery on right middle finger.'},
+  {code:'F8',  cat:'location', desc:'Right Hand, 4th Digit', when:'Procedure on right ring finger.', scenario:'Fracture fixation of right ring finger.'},
+  {code:'F9',  cat:'location', desc:'Right Hand, 5th Digit (Pinky)', when:'Procedure on right pinky finger.', scenario:'Soft tissue reconstruction of right small finger.'},
+  {code:'TA',  cat:'location', desc:'Left Foot, Great Toe (Big Toe)', when:'Procedure performed on the LEFT big toe.', scenario:'Bunionectomy on the left big toe.'},
+  {code:'T1',  cat:'location', desc:'Left Foot, 2nd Toe', when:'Procedure on the left second toe.', scenario:'Hammertoe correction on left 2nd toe.'},
+  {code:'T2',  cat:'location', desc:'Left Foot, 3rd Toe', when:'Procedure on the left third toe.', scenario:'Toe amputation of left 3rd digit.'},
+  {code:'T3',  cat:'location', desc:'Left Foot, 4th Toe', when:'Procedure on the left fourth toe.', scenario:'Corn removal on left 4th toe.'},
+  {code:'T4',  cat:'location', desc:'Left Foot, 5th Toe (Pinky Toe)', when:'Procedure on the left pinky toe.', scenario:'Tailor\'s bunion correction on left 5th toe.'},
+  {code:'T5',  cat:'location', desc:'Right Foot, Great Toe', when:'Procedure on the RIGHT big toe.', scenario:'Bunionectomy on right big toe. T5 for right big toe vs. TA for left.'},
+  {code:'T6',  cat:'location', desc:'Right Foot, 2nd Toe', when:'Procedure on the right second toe.', scenario:'Mallet toe repair on right 2nd toe.'},
+  {code:'T7',  cat:'location', desc:'Right Foot, 3rd Toe', when:'Procedure on right third toe.', scenario:'Subungual hematoma drainage on right 3rd toe.'},
+  {code:'T8',  cat:'location', desc:'Right Foot, 4th Toe', when:'Procedure on right fourth toe.', scenario:'Ingrown nail avulsion on right 4th toe.'},
+  {code:'T9',  cat:'location', desc:'Right Foot, 5th Toe', when:'Procedure on right pinky toe.', scenario:'Fracture reduction of right 5th toe.'},
+  {code:'LC',  cat:'location', desc:'Left Circumflex Coronary Artery', when:'Cardiac catheterization or intervention performed on the LEFT CIRCUMFLEX coronary artery.', scenario:'Stent placed in the left circumflex artery during a cardiac cath.'},
+  {code:'LD',  cat:'location', desc:'Left Anterior Descending Coronary Artery', when:'Cardiac procedure performed on the LEFT ANTERIOR DESCENDING (LAD) coronary artery.', scenario:'Balloon angioplasty of the LAD coronary artery.'},
+  {code:'RC',  cat:'location', desc:'Right Coronary Artery', when:'Cardiac procedure performed on the RIGHT CORONARY ARTERY.', scenario:'Stent deployment in the right coronary artery.'},
+  {code:'LM',  cat:'location', desc:'Left Main Coronary Artery', when:'Cardiac procedure performed on the LEFT MAIN coronary artery.', scenario:'Atherectomy of the left main coronary artery.'},
+  {code:'PO',  cat:'location', desc:'Services at Off-Campus Outpatient Hospital', when:'Service was provided at an OFF-CAMPUS hospital outpatient department (not the main hospital building).', scenario:'Patient receives an infusion at a hospital-owned outpatient clinic located 2 miles from the main hospital.'},
+
+  // PROVIDER
+  {code:'GC',  cat:'provider', desc:'Service by Resident Under Teaching Physician', when:'A medical resident performed the service under the supervision of a teaching physician.', scenario:'A resident examines a patient in a teaching hospital, with the attending teaching physician present and involved.'},
+  {code:'GE',  cat:'provider', desc:'Service by Resident Without Teaching Physician (Primary Care Exception)', when:'A resident performed a service without the teaching physician present — allowed ONLY under the Primary Care Exception.', scenario:'In a qualified outpatient primary care center, a resident provides an E/M service independently.'},
+  {code:'GT',  cat:'provider', desc:'Telehealth — Real-Time Interactive Video', when:'Service was provided via live, real-time two-way video telehealth.', scenario:'A physician sees a patient via Zoom or another video platform for a live visit.'},
+  {code:'GQ',  cat:'provider', desc:'Telehealth — Asynchronous Store-and-Forward', when:'Service was provided via asynchronous telehealth — data/images transmitted for later review.', scenario:'A patient photos a skin rash and sends it to a dermatologist via a patient portal for later review.'},
+  {code:'GN',  cat:'provider', desc:'Speech-Language Pathology Plan of Care', when:'Service provided under a speech-language pathology plan of care.', scenario:'A patient receives speech therapy following a stroke. GN confirms services are part of a speech-language pathology plan.'},
+  {code:'GO',  cat:'provider', desc:'Occupational Therapy Plan of Care', when:'Service provided under an occupational therapy plan of care.', scenario:'A patient receives occupational therapy to improve daily living skills after a hand injury.'},
+  {code:'GP',  cat:'provider', desc:'Physical Therapy Plan of Care', when:'Service provided under a physical therapy plan of care.', scenario:'A patient receives physical therapy for lower back pain. Required for Medicare therapy billing.'},
+  {code:'GV',  cat:'provider', desc:'Attending Physician Not Employed by Hospice', when:'The attending physician is the patient\'s regular doctor — NOT a hospice-employed physician.', scenario:'A patient in hospice still sees their personal primary care doctor (who is not a hospice employee).'},
+  {code:'Q5',  cat:'provider', desc:'Service by Substitute Physician (Reciprocal Billing)', when:'A substitute physician covered for another physician\'s patients temporarily.', scenario:'Dr. A is on vacation; Dr. B covers their patients. Dr. A bills for the services under reciprocal billing arrangements using Q5.'},
+  {code:'Q6',  cat:'provider', desc:'Service by Substitute Physician (Fee-for-Time / Locum Tenens)', when:'A locum tenens (temporary substitute) physician provided services on behalf of the regular physician.', scenario:'A physician hires a locum tenens doctor to cover their practice for 30 days while on medical leave.'},
+  {code:'AQ',  cat:'provider', desc:'Physician in Health Professional Shortage Area', when:'Service provided in a federally designated Health Professional Shortage Area (HPSA).', scenario:'A physician practices in a rural underserved area designated as an HPSA. AQ may be required to receive HPSA bonus payments.'},
+  {code:'AI',  cat:'provider', desc:'Principal Physician of Record', when:'Identifies the physician primarily responsible for the patient\'s overall care in a hospital.', scenario:'During a hospital stay, the attending hospitalist responsible for coordinating all care uses AI.'},
+
+  // THERAPY
+  {code:'UN',  cat:'therapy', desc:'Two Patients Treated by One Therapist', when:'A therapist treated TWO patients simultaneously in a group-type setting.', scenario:'A physical therapist simultaneously guides two patients through exercises in the same session.'},
+  {code:'UP',  cat:'therapy', desc:'Three Patients Treated by One Therapist', when:'One therapist treated THREE patients at the same time.', scenario:'A therapist runs a 3-patient group exercise session simultaneously.'},
+  {code:'UQ',  cat:'therapy', desc:'Four Patients Treated by One Therapist', when:'One therapist treated FOUR patients simultaneously.', scenario:'Group aquatic therapy with 4 patients and 1 therapist.'},
+  {code:'UR',  cat:'therapy', desc:'Five Patients Treated by One Therapist', when:'One therapist treated FIVE patients simultaneously.', scenario:'A large group occupational therapy session with 5 patients.'},
+  {code:'US',  cat:'therapy', desc:'Six or More Patients Treated by One Therapist', when:'One therapist treated SIX OR MORE patients at the same time.', scenario:'A group balance class with 6+ elderly patients led by one PT.'},
+
+  // OTHER
+  {code:'GA',  cat:'other', desc:'ABN (Advance Beneficiary Notice) on File', when:'An ABN was given to the patient because Medicare may deny the service, and the patient agreed to pay if denied.', scenario:'A doctor believes Medicare will deny a test, so they give the patient an ABN to sign before the service.'},
+  {code:'GX',  cat:'other', desc:'ABN Voluntarily Given (Excluded Service)', when:'An ABN was voluntarily issued for a service Medicare NEVER covers (statutory exclusion).', scenario:'A doctor provides a hearing exam that Medicare doesn\'t cover. The ABN is given voluntarily as a courtesy.'},
+  {code:'GY',  cat:'other', desc:'Service is a Medicare Statutory Exclusion', when:'The service is NEVER covered by Medicare by law — filing with GY allows the claim to be officially denied for secondary insurance/patient billing.', scenario:'A patient on Medicare wants routine hearing aids. Medicare doesn\'t cover them by statute. Bill with GY so Medicare officially denies the claim.'},
+  {code:'GZ',  cat:'other', desc:'Service Expected to Be Denied — Not Medically Necessary', when:'The provider believes Medicare will deny the service for lack of medical necessity but files anyway. NO ABN was given.', scenario:'A doctor orders an MRI that doesn\'t meet Medicare\'s specific coverage criteria. GZ added — provider cannot bill the patient if denied.'},
+  {code:'GW',  cat:'other', desc:'Service Unrelated to Hospice Terminal Condition', when:'A hospice patient needs treatment for a condition UNRELATED to their terminal diagnosis.', scenario:'A hospice patient with terminal cancer breaks their wrist in a fall. The wrist fracture is unrelated to the cancer.'},
+  {code:'KX',  cat:'other', desc:'Medical Necessity Criteria Met Per Policy', when:'The service meets a payer\'s specific medical necessity policy requirements, and documentation confirms this.', scenario:'A payer requires proof that a patient tried physical therapy for 6 weeks before approving spinal injections. KX certifies criteria are satisfied.'},
+  {code:'AT',  cat:'other', desc:'Acute Treatment (Chiropractic)', when:'Chiropractic manipulation is being provided for ACUTE treatment (not maintenance care).', scenario:'A patient with a new back injury receives chiropractic manipulation. AT is required on chiropractic claims for Medicare.'},
+  {code:'PT',  cat:'other', desc:'Colorectal Cancer Screening — Converted to Diagnostic', when:'A colorectal screening test was converted to a diagnostic procedure during the same session.', scenario:'A patient gets a screening colonoscopy. The doctor finds and removes a polyp. The screening became diagnostic/therapeutic.'},
+  {code:'ET',  cat:'other', desc:'Emergency Services', when:'Services were provided as a TRUE EMERGENCY.', scenario:'A patient arrives in cardiac arrest. ET may waive certain bundling or pre-authorization requirements.'},
+  {code:'CR',  cat:'other', desc:'Catastrophe / Disaster-Related Service', when:'Service was provided in response to a declared disaster or catastrophic event.', scenario:'During a hurricane or COVID-19 emergency declaration, services are provided under relaxed rules.'},
+  {code:'CT',  cat:'other', desc:'CT Scan — Dose Reduction Standards Compliance', when:'A CT scan was performed using equipment that meets CMS dose reduction standards.', scenario:'A hospital\'s CT scanner uses dose modulation technology. CT modifier is required on CT claims to confirm compliance.'},
+  {code:'PI',  cat:'other', desc:'PET Scan for Initial Cancer Staging', when:'A PET scan is being used for INITIAL staging of cancer (first diagnosis workup).', scenario:'Newly diagnosed lung cancer patient gets a PET scan to stage the disease. PI indicates initial staging.'},
+  {code:'PS',  cat:'other', desc:'PET Scan for Subsequent Cancer Treatment Strategy', when:'A PET scan is being used to guide ONGOING treatment decisions (not initial staging).', scenario:'A breast cancer patient in treatment gets a follow-up PET scan to see if chemotherapy is working.'},
+  {code:'99',  cat:'other', desc:'Multiple Modifiers Apply', when:'More than 4 modifiers need to be listed on a single claim line, but the claim form only allows 4 modifier fields.', scenario:'A complex claim needs 5+ modifiers. Put 99 in the first modifier field, then list all actual modifiers in the Remarks field or supplemental attachment.'},
+  {code:'PA',  cat:'other', desc:'Wrong Body Part — Adverse Event', when:'A procedure was performed on the WRONG body part — used for adverse event reporting.', scenario:'A never-event occurred — surgery was done on the wrong site. PA triggers review and non-payment for the wrong-site procedure.'},
+  {code:'PB',  cat:'other', desc:'Wrong Patient — Adverse Event', when:'A procedure was performed on the WRONG PATIENT — adverse event.', scenario:'A procedure intended for Patient A was accidentally performed on Patient B. PB triggers non-payment review.'},
+  {code:'PC',  cat:'other', desc:'Wrong Procedure on a Patient — Adverse Event', when:'The WRONG PROCEDURE was performed on the right patient — adverse event.', scenario:'A patient scheduled for a knee replacement received a hip replacement instead. PC triggers non-payment and quality review.'},
+  {code:'EP',  cat:'other', desc:'Medicaid EPSDT Program Service', when:'Service was provided under the Early & Periodic Screening, Diagnostic, and Treatment (EPSDT) program for children.', scenario:'A child on Medicaid receives comprehensive preventive care under the EPSDT well-child program.'},
+  {code:'GM',  cat:'other', desc:'Multiple Patients on One Ambulance Trip', when:'An ambulance transported MULTIPLE patients in the same trip.', scenario:'An ambulance responds to an accident and transports two patients to the hospital in the same vehicle.'},
+  {code:'QJ',  cat:'other', desc:'Services to an Inmate in State/Local Custody', when:'Healthcare services were provided to a person in prison or jail custody.', scenario:'A prisoner is transported to a hospital for an emergency procedure. QJ identifies the patient\'s custody status.'},
+  {code:'QL',  cat:'other', desc:'Patient Pronounced Dead After Ambulance Called', when:'An ambulance was dispatched, but the patient was pronounced dead upon arrival of the crew.', scenario:'An ambulance responds to a cardiac arrest call, but the crew pronounces the patient dead upon arrival.'},
+];
+
+// Deduplicate by code
+const seen = {};
+const UNIQUE_MODS = MODS.filter(m => seen[m.code] ? false : (seen[m.code] = true));
+
+/* ══════════════════════════════════════════
+   CATEGORY META
+══════════════════════════════════════════ */
+const CAT_LABELS = {
+  unbundling: 'Unbundling',
+  surgical:   'Surgical',
+  em:         'E&M',
+  anesthesia: 'Anesthesia',
+  lab:        'Lab / Radiology',
+  supply:     'Supply / DME',
+  location:   'Location',
+  provider:   'Provider',
+  therapy:    'Therapy',
+  other:      'Other',
+};
+
+/* ══════════════════════════════════════════
+   STATE
+══════════════════════════════════════════ */
+let currentView = 'table';
+let filteredMods = [...UNIQUE_MODS];
+
+/* ══════════════════════════════════════════
+   INIT
+══════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('total-count').textContent = UNIQUE_MODS.length;
+  renderAll(UNIQUE_MODS);
+});
+
+/* ══════════════════════════════════════════
+   FILTER
+══════════════════════════════════════════ */
+function filterMods() {
+  const q = (document.getElementById('search-input').value || '').toLowerCase().trim();
+  const cat = document.getElementById('cat-filter').value;
+
+  filteredMods = UNIQUE_MODS.filter(m => {
+    const matchCat = cat === 'all' || m.cat === cat;
+    const matchQ = !q ||
+      m.code.toLowerCase().includes(q) ||
+      m.desc.toLowerCase().includes(q) ||
+      m.when.toLowerCase().includes(q) ||
+      m.scenario.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+
+  renderAll(filteredMods);
+}
+
+/* ══════════════════════════════════════════
+   RENDER
+══════════════════════════════════════════ */
+function renderAll(mods) {
+  renderTable(mods);
+  renderCards(mods);
+  updateCount(mods.length);
+}
+
+function renderTable(mods) {
+  const tbody = document.getElementById('table-tbody');
+  const empty = document.getElementById('table-empty');
+  tbody.innerHTML = '';
+
+  if (mods.length === 0) {
+    empty.classList.add('visible');
+    return;
+  }
+  empty.classList.remove('visible');
+
+  mods.forEach(m => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><span class="mod-code-badge cat-${m.cat}">${m.code}</span></td>
+      <td class="td-desc">${m.desc}</td>
+      <td class="td-when">${m.when}</td>
+      <td class="td-scenario">${m.scenario}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function renderCards(mods) {
+  const grid = document.getElementById('cards-view');
+  const empty = document.getElementById('cards-empty');
+  grid.innerHTML = '';
+
+  if (mods.length === 0) {
+    empty.classList.add('visible');
+    return;
+  }
+  empty.classList.remove('visible');
+
+  mods.forEach((m, i) => {
+    const card = document.createElement('div');
+    card.className = 'mod-card';
+    card.style.animationDelay = Math.min(i * 20, 400) + 'ms';
+    card.innerHTML = `
+      <div class="card-header">
+        <span class="mod-code-badge cat-${m.cat}" style="font-size:14px;padding:5px 12px">${m.code}</span>
+        <span class="cat-label-sm cat-${m.cat}">${CAT_LABELS[m.cat] || m.cat}</span>
+      </div>
+      <div class="card-desc" style="margin-bottom:12px">${m.desc}</div>
+      <div class="card-section">
+        <div class="section-label">When to Use</div>
+        <div class="section-text">${m.when}</div>
+      </div>
+      <div class="card-section">
+        <div class="section-label">Example Scenario</div>
+        <div class="section-text scenario">${m.scenario}</div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function updateCount(n) {
+  const el = document.getElementById('result-count');
+  const total = UNIQUE_MODS.length;
+  if (n === total) {
+    el.innerHTML = `Showing all <strong>${total}</strong> modifiers`;
+  } else {
+    el.innerHTML = `<strong>${n}</strong> of ${total} modifiers`;
+  }
+}
+
+/* ══════════════════════════════════════════
+   VIEW TOGGLE
+══════════════════════════════════════════ */
+function setView(v) {
+  currentView = v;
+  const tableView = document.getElementById('table-view');
+  const cardsView = document.getElementById('cards-view');
+  const cardsEmpty = document.getElementById('cards-empty');
+
+  if (v === 'table') {
+    tableView.style.display = '';
+    cardsView.classList.remove('active');
+    cardsEmpty.classList.remove('visible');
+    document.getElementById('btn-table').classList.add('active');
+    document.getElementById('btn-cards').classList.remove('active');
+  } else {
+    tableView.style.display = 'none';
+    cardsView.classList.add('active');
+    document.getElementById('btn-table').classList.remove('active');
+    document.getElementById('btn-cards').classList.add('active');
+    renderCards(filteredMods);
+  }
+}
+
+/* ══════════════════════════════════════════
+   QUICK RULES TOGGLE
+══════════════════════════════════════════ */
+function toggleRules() {
+  const content = document.getElementById('rules-content');
+  const arrow = document.getElementById('rules-arrow');
+  const btn = document.getElementById('rules-toggle-btn');
+  const isOpen = content.classList.contains('open');
+  content.classList.toggle('open');
+  arrow.classList.toggle('open');
+  btn.setAttribute('aria-expanded', !isOpen);
+}
+
+/* Keyboard shortcut: focus search on / */
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+    e.preventDefault();
+    document.getElementById('search-input').focus();
+  }
+  if (e.key === 'Escape') {
+    document.getElementById('search-input').blur();
+  }
+});
+</script>
+</body>
+</html>
